@@ -356,7 +356,17 @@ define([], function () {
     ]
   }
 
+  var asiDefault = {
+    title: 'ASI Default',
+    key: 'asiDefault',
+    message: "Git 'er Done!",
+    commitData: [
+        {id: 'dae56aa', tags: ['dev', 'cm'], message: 'first commit'},
+    ],
+    currentBranch: "dev"
+  }
+
   return [
-    free, freeWithRemote, upstreamChanges, rewrittenHistory, revert, cherryPick
+    free, freeWithRemote, upstreamChanges, rewrittenHistory, revert, cherryPick, asiDefault
   ]
 })
