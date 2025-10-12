@@ -249,6 +249,7 @@ function(_yargs, d3, demos) {
         this.info('`git reset`')
         this.info('`git rev_parse`')
         this.info('`git revert`')
+        this.info('`git switch`')
         this.info('`git tag`')
         return
       }
@@ -488,6 +489,28 @@ function(_yargs, d3, demos) {
         this.getRepoView().addReflogEntry(
           'HEAD', after.commit.id,
           'checkout: moving from ' + before.ref +
+          ' to ' + name
+        )
+      })
+    },
+
+    switch: function(args, opts) {
+      if (opts.c) {
+        if (opts._[0]) {
+          this.branch(null, null, opts.c + ' ' + opts._[0])
+        } else {
+          this.branch(null, null, opts.c)
+        }
+      }
+
+      var name = opts.c || opts._[0]
+
+      this.transact(function() {
+        this.getRepoView().checkout(name);
+      }, function(before, after) {
+        this.getRepoView().addReflogEntry(
+          'HEAD', after.commit.id,
+          'switch: moving from ' + before.ref +
           ' to ' + name
         )
       })
