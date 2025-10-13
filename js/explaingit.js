@@ -29,7 +29,8 @@ define(['historyview', 'controlbox', 'd3'], function(HistoryView, ControlBox, d3
         commitRadius: args.commitRadius,
         remoteName: 'origin',
         commitData: args.originData,
-        savedState: args.ovSavedState
+        savedState: args.ovSavedState,
+        currentBranch: args.currentBranch
       });
 
       originView.render(playground);
