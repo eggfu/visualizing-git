@@ -358,15 +358,40 @@ define([], function () {
 
   var asiDefault = {
     title: 'ASI Default',
-    key: 'asiDefault',
+    key: 'asi',
     message: "Git 'er Done!",
     commitData: [
-        {id: 'dae56aa', tags: ['dev', 'cm'], message: 'first commit'},
+        {
+            id: 'dae56aa',
+            tags: ['dev', 'cm'],
+            message: 'first commit'
+        },
+    ],
+    currentBranch: "dev"
+  }
+
+  var asiDefaultWithRemote = {
+    title: 'ASI Default with Remote',
+    key: 'asi-remote',
+    message: "Git 'er Done!",
+    commitData: [
+        {
+            id: 'dae56aa',
+            tags: ['dev', 'cm', 'origin/dev', 'origin/cm'],
+            message: 'first commit'
+        },
+    ],
+    originData: [
+        {
+            id: 'dae56aa',
+            tags: ['dev', 'cm'],
+            message: 'first commit'
+        }
     ],
     currentBranch: "dev"
   }
 
   return [
-    free, freeWithRemote, upstreamChanges, rewrittenHistory, revert, cherryPick, asiDefault
+    free, freeWithRemote, upstreamChanges, rewrittenHistory, revert, cherryPick, asiDefault, asiDefaultWithRemote
   ]
 })
