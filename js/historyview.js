@@ -1491,6 +1491,25 @@ define(['d3'], function() {
           }.bind(this), 1000)
         }, this.unlock)
       }.bind(this), 1000)
+    },
+
+    gc: function() {
+        var done = false;
+        var changed = false;
+        while (!done) {
+            done = true
+            for (var i = 0; i < this.commitData.length; i++) {
+                if (this.commitData[i].branchless) {
+                    this.commitData.splice(i, 1)
+                    done = false;
+                    changed = true;
+                    break;
+                }
+            }
+        }
+        if (changed) {
+            this.renderCommits();
+        }
     }
   };
 

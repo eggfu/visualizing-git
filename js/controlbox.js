@@ -240,6 +240,7 @@ function(_yargs, d3, demos) {
         this.info('`git cherry_pick`')
         this.info('`git commit`')
         this.info('`git fetch`')
+        this.info('`git gc`')
         this.info('`git log`')
         this.info('`git merge`')
         this.info('`git pull`')
@@ -938,6 +939,10 @@ function(_yargs, d3, demos) {
         this.info("Real git reflog supports the '" + subcommand +
                   "' subcommand but this tool only supports 'show' and 'exists'")
       }
+    },
+
+    gc: function(args) {
+        this.getRepoView().gc();
     }
   };
 
