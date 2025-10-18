@@ -947,7 +947,12 @@ function(_yargs, d3, demos) {
     },
 
     status: function(args) {
-        this.info('On branch ' + String(this.getRepoView().currentBranch))
+        var resultMessage = ''
+        resultMessage += 'On branch ' + String(this.getRepoView().currentBranch) + '.</br>';
+        if (this.originView) {
+            resultMessage += 'has origin' + '.</br>;'
+        }
+        this.info(resultMessage)
     }
   };
 
