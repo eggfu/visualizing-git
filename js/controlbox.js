@@ -250,6 +250,7 @@ function(_yargs, d3, demos) {
         this.info('`git reset`')
         this.info('`git rev_parse`')
         this.info('`git revert`')
+        this.info('`git status`')
         this.info('`git switch`')
         this.info('`git tag`')
         return
@@ -943,6 +944,10 @@ function(_yargs, d3, demos) {
 
     gc: function(args) {
         this.getRepoView().gc();
+    },
+
+    status: function(args) {
+        this.info('On branch ' + String(this.getRepoView().currentBranch))
     }
   };
 
