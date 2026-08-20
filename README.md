@@ -44,6 +44,7 @@ git reflog
 git reset
 git rev_parse
 git revert
+git switch
 git tag
 ```
 
