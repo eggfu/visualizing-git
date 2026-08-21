@@ -35,6 +35,7 @@ git checkout
 git cherry_pick
 git commit
 git fetch
+git gc
 git log
 git merge
 git pull
